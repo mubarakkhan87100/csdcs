@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udemy Coupon Premium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    .udemy-coupon-wrap{
+      --bg: #08111f;
+      --bg-2: #0d1b2f;
+      --text: #f8fbff;
+      --muted: #b6c4db;
+      --success: #34d399;
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      --radius-xl: 28px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(124, 92, 255, 0.24), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(83, 179, 255, 0.22), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(255, 138, 0, 0.18), transparent 35%),
+        linear-gradient(135deg, var(--bg), var(--bg-2) 55%, #09101c 100%);
+      border-radius: 32px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+
+    .udemy-coupon-wrap *{ box-sizing: border-box; }
+
+    .grid-noise{
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+      pointer-events: none;
+    }
+
+    .hero{
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      z-index: 1;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.06), transparent);
+      transform: translateX(-100%);
+      animation: cardShine 9s linear infinite;
+      pointer-events: none;
+    }
+
+    .main-card{
+      padding: 34px;
+      min-width: 0;
+    }
+
+    .eyebrow{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.07);
+      color: #fff4c9;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    .hero-title{
+      margin: 18px 0 14px;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      max-width: none;
+      color: #fff;
+    }
+
+    .title-accent{
+      background: linear-gradient(90deg, #ffffff, #ffd76a, #53b3ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead{
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 100%;
+    }
+
+    .hero-highlights{
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      margin-top: 22px;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .hero-highlights span,
+    .popup-meta span{
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      font-weight: 600;
+      color: #dce8ff;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .price-grid{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .metric{
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .metric:hover{
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.24);
+    }
+
+    .metric .label{
+      color: #d6e0ef;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .metric .value{
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      font-weight: 800;
+    }
+
+    .value.old{
+      color: #FF653F;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+
+    .value.new{
+      color: var(--success);
+      text-shadow: 0 0 18px rgba(52, 211, 153, 0.28);
+    }
+
+    .coupon-wrap{
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 207, 90, 0.2);
+      background: linear-gradient(180deg, rgba(255, 207, 90, 0.12), rgba(255,255,255,0.04));
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .coupon-title{
+      margin: 0 0 12px;
+      font-family: "Sora", sans-serif;
+      font-size: 1rem;
+      color: #fff4c9;
+      font-weight: 700;
+    }
+
+    .coupon-row{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .coupon-code{
+      flex: 1;
+      min-width: 220px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(6, 14, 25, 0.75);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      outline: none;
+    }
+
+    .cta-block{
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .copy-btn,
+    .premium-btn,
+    .popup-btn{
+      position: relative;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 22px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      text-decoration: none !important;
+    }
+
+    .copy-btn{
+      color: #1E104E;
+      background: linear-gradient(135deg, #ffd76a, #ffb11c);
+      box-shadow: 0 12px 30px rgba(255, 177, 28, 0.28);
+      animation: pulseSoft 2.8s ease-in-out infinite;
+    }
+.copy-btn:hover{
+  background: linear-gradient(135deg, #ff4d4d, #b30000);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(255, 0, 0, 0.35);
+}
+
+   .copy-btn.copied{
+  background: linear-gradient(135deg, #ff4d4d, #b30000);
+  color: #fff;
+}
+
+   .premium-btn{
+  flex: 1;
+  color: #1E104E;
+  background: linear-gradient(135deg, #FFC94D, #ffb700);
+  box-shadow: 0 14px 32px rgba(255, 201, 77, 0.26);
+}
+
+    .section-title{
+      margin: 0 0 14px;
+      font-family: "Sora", sans-serif;
+      font-size: 1.22rem;
+      color: #fff;
+    }
+
+    .steps{
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+      width: 100%;
+    }
+
+    .steps li{
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    .steps li::before{
+      content: counter(step);
+      counter-increment: step;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffd76a, #ff8a00);
+      color: #07111d;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .related{
+      margin-top: 26px;
+      width: 100%;
+    }
+
+    .related-grid{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .related a{
+      position: relative;
+      text-decoration: none !important;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 0;
+      line-height: 1.35;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .related a:nth-child(1){ background: linear-gradient(135deg, #ffb703, #fb8500); }
+    .related a:nth-child(2){ background: linear-gradient(135deg, #4361ee, #4cc9f0); }
+    .related a:nth-child(3){ background: linear-gradient(135deg, #8ac926, #52b788); }
+    .related a:nth-child(4){ background: linear-gradient(135deg, #f72585, #7209b7); }
+
+    .toast{
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      background: rgba(6, 14, 25, 0.95);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 99999;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .emoji-bounce{
+      display: inline-block;
+      animation: floatSoft 2.2s ease-in-out infinite;
+    }
+
+    .emoji-spin{
+      display: inline-block;
+      animation: smoothSpin 2s linear infinite;
+    }
+
+    .celebrationCanvas{
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99997;
+      display: none;
+    }
+
+    .celebration-msg{
+      position: fixed;
+      inset: 0;
+      z-index: 99998;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      background: radial-gradient(circle at top, rgba(83, 179, 255, 0.14), rgba(8, 17, 31, 0.72) 55%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .celebration-msg.show{
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .popup-box{
+      position: relative;
+      width: min(92vw, 760px);
+      padding: 34px 28px 28px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(25, 35, 66, 0.96) 55%, rgba(14, 63, 110, 0.88));
+      color: #f8fbff;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.08);
+      transform: translateY(30px) scale(0.92);
+      transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .celebration-msg.show .popup-box{
+      transform: translateY(0) scale(1);
+    }
+
+    .popup-topline{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #ffe9a6;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .popup-icon-wrap{
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, #ffe8a3, #ffb11c 52%, #ff8a00 100%);
+      animation: haloPulse 2.6s ease-in-out infinite;
+    }
+
+    .popup-icon-wrap span{
+      font-size: 2.5rem;
+    }
+
+    .popup-box h3{
+      margin: 0;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .popup-box p{
+      margin: 14px auto 0;
+      max-width: 560px;
+      color: #c9d7eb;
+      font-size: 1rem;
+    }
+
+    .popup-meta{
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .popup-actions{
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .popup-btn.success{
+      color: #08111f;
+      background: linear-gradient(135deg, #ffd76a, #ffb11c);
+    }
+
+    .popup-btn.cancel{
+      color: #f8fbff;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    @keyframes smoothSpin{
+      from{ transform: rotate(0deg); }
+      to{ transform: rotate(360deg); }
+    }
+
+    @keyframes floatSoft{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-6px); }
+    }
+
+    @keyframes pulseSoft{
+      0%,100%{ box-shadow: 0 12px 30px rgba(255,177,28,0.28); }
+      50%{ box-shadow: 0 18px 40px rgba(255,177,28,0.46); }
+    }
+
+    @keyframes cardShine{
+      0%{ transform: translateX(-120%); }
+      12%,100%{ transform: translateX(140%); }
+    }
+
+    @keyframes haloPulse{
+      0%,100%{ box-shadow: 0 0 0 10px rgba(255,255,255,0.05), 0 0 0 22px rgba(255,207,90,0.08), 0 18px 40px rgba(255,177,28,0.32); }
+      50%{ box-shadow: 0 0 0 14px rgba(255,255,255,0.07), 0 0 0 30px rgba(255,207,90,0.12), 0 24px 50px rgba(255,177,28,0.4); }
+    }
+
+    @media (min-width: 641px){
+      body{
+        margin: 0;
+        padding: 36px 18px;
+        background: #ffffff;
+      }
+
+      .udemy-coupon-wrap{
+        width: min(100%, 1080px);
+        margin: 0 auto;
+        padding: 30px;
+      }
+
+      .main-card{
+        padding: 40px;
+      }
+
+      .hero-title{
+        font-size: clamp(2.4rem, 3.2vw, 3.8rem);
+      }
+
+      .lead{
+        max-width: 980px;
+      }
+
+      .hero-highlights{
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .price-grid{
+        gap: 16px;
+      }
+
+      .coupon-row{
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 14px;
+      }
+
+      .coupon-code{
+        min-width: 0;
+        width: 100%;
+      }
+
+      .related-grid{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: stretch;
+      }
+
+      .related a{
+        width: 100%;
+        min-height: auto;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 640px){
+      .udemy-coupon-wrap{
+        padding: 14px;
+      }
+
+      .main-card{
+        padding: 22px;
+      }
+
+      .price-grid{
+        grid-template-columns: 1fr;
+      }
+
+      .coupon-row,
+      .cta-block,
+      .popup-actions{
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .copy-btn,
+      .premium-btn,
+      .popup-btn{
+        width: 100%;
+      }
+
+      .hero-highlights{
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-highlights span{
+        width: 100%;
+        white-space: normal;
+      }
+
+      .related-grid{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .related a{
+        width: fit-content;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="udemyCouponPremium" class="udemy-coupon-wrap">
+    <div class="grid-noise" aria-hidden="true"></div>
+
+    <div class="hero">
+      <article class="card main-card">
+        <div class="eyebrow">
+          <span class="emoji-bounce" aria-hidden="true">🔥</span>
+          Limited Time Free Enrollment
+        </div>
+
+        <h1 class="hero-title">
+          Grab This <span class="title-accent">Udemy Course</span> for Free
+        </h1>
+
+        <p class="lead">
+          Unlock this premium course with an auto-applied coupon. Click the button,
+          confirm the final price is <strong>Rs. 0</strong>, and enroll before the deal expires.
+        </p>
+
+        <div class="hero-highlights">
+          <span>Instant coupon apply</span>
+          <span>100% discount</span>
+          <span>One-click enrollment</span>
+        </div>
+
+        <div class="price-grid">
+          <div class="metric">
+            <div class="label">Actual Price</div>
+            <div class="value old actualPrice">Rs. 799</div>
+          </div>
+          <div class="metric">
+            <div class="label">After Discount</div>
+            <div class="value new discountPrice">Rs. 0</div>
+          </div>
+        </div>
+
+        <div class="coupon-wrap">
+          <p class="coupon-title">Use this coupon for 100% discount</p>
+          <div class="coupon-row">
+            <input class="coupon-code" value="93607D59AAB5E243D915" readonly />
+            <button class="copy-btn" type="button" aria-label="Copy coupon code">
+              <span class="btn-text">Copy Code</span>
+              <span class="btn-icon emoji-bounce" aria-hidden="true">📋</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cta-block">
+          <a href="https://www.udemy.com/course/account-based-marketing-increase-your-b2b-efficiency/?couponCode=934AA7E7183EC600270F" class="premium-btn get-course">
+            <span class="btn-text">Get This for Free on Udemy</span>
+            <span class="emoji-bounce" aria-hidden="true">🚀</span>
+          </a>
+        </div>
+
+        <h2 class="section-title" style="margin-top:30px;">Quick Steps</h2>
+        <ol class="steps">
+          <li>Click the Udemy button above to open the course page.</li>
+          <li>Log in or create your Udemy account in a few seconds.</li>
+          <li>Check that the final course price shows Rs. 0 before enrolling.</li>
+          <li>Complete enrollment before the coupon offer expires.</li>
+        </ol>
+
+        <div class="related">
+          <h2 class="section-title">Also Check</h2>
+          <div class="related-grid">
+            <a href="https://cigmapedia.com/free-udemy-courses/learn-retail-management-merchandising-course-for-business/">Learn Retail Management & Merchandising Course for Business 2026</a>
+            <a href="https://cigmapedia.com/internship/content-writing-work-from-home-internship-at-inamigos-foundation-2/">Content Writing Work From Home Internship at InAmigos Foundation</a>
+            <a href="https://cigmapedia.com/free-ai-tools/visily/">Mastering Visily: The Ultimate 2025 AI Guide for Non Designers</a>
+            <a href="https://cigmapedia.com/scholarships/nl-scholarship/">NL Scholarship 2026 for UG and PG Students</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite">Coupon copied!</div>
+    <canvas class="celebrationCanvas"></canvas>
+
+    <div class="celebration-msg" aria-hidden="true">
+      <div class="popup-box">
+        <div class="popup-topline">
+          <span class="emoji-spin" aria-hidden="true">✨</span>
+          Enrollment Unlocked
+        </div>
+
+        <div class="popup-icon-wrap" aria-hidden="true">
+          <span class="emoji-bounce">🎓</span>
+        </div>
+
+        <h3>
+          Congratulations! Your Learning Journey Starts Here
+          <span class="emoji-bounce" aria-hidden="true">🚀</span>
+        </h3>
+
+        <p>
+          You are one click away from claiming this premium Udemy course for free.
+          Continue now and secure your access before the coupon expires.
+        </p>
+
+        <div class="popup-meta">
+          <span>100% Discount Applied</span>
+          <span>Instant Access</span>
+          <span>Limited-Time Offer</span>
+        </div>
+
+        <div class="popup-actions">
+          <button class="popup-btn success continueBtn" type="button">Claim Free Course</button>
+          <button class="popup-btn cancel cancelBtn" type="button">Maybe Later</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const wrap = document.getElementById('udemyCouponPremium');
+      if (!wrap) return;
+
+      const copyBtn = wrap.querySelector('.copy-btn');
+      const couponInput = wrap.querySelector('.coupon-code');
+      const toast = wrap.querySelector('.toast');
+      const btn = wrap.querySelector('.get-course');
+      const actualPriceEl = wrap.querySelector('.actualPrice');
+      const discountPriceEl = wrap.querySelector('.discountPrice');
+      const canvas = wrap.querySelector('.celebrationCanvas');
+      const ctx = canvas.getContext('2d');
+      const msg = wrap.querySelector('.celebration-msg');
+      const continueBtn = wrap.querySelector('.continueBtn');
+      const cancelBtn = wrap.querySelector('.cancelBtn');
+
+      let particles = [];
+      let rafId = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function setCanvasSize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initCouponFromButtonUrl() {
+        try {
+          const parsed = new URL(btn.href);
+          const coupon = parsed.searchParams.get('couponCode');
+
+          if (coupon) {
+            couponInput.value = coupon;
+            discountPriceEl.textContent = 'Rs. 0';
+          } else {
+            couponInput.value = 'NO-COUPON';
+            discountPriceEl.textContent = 'Check on Udemy';
+          }
+        } catch (e) {
+          couponInput.value = 'NO-COUPON';
+          actualPriceEl.textContent = 'Rs. 799';
+          discountPriceEl.textContent = 'Check on Udemy';
+        }
+      }
+
+      async function copyCode() {
+        const code = couponInput.value.trim();
+
+        if (!code || code === 'NO-COUPON') {
+          showToast('No coupon code found.');
+          return;
+        }
+
+        let copied = false;
+
+        try {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        } catch (err) {
+          try {
+            couponInput.focus();
+            couponInput.select();
+            copied = document.execCommand('copy');
+          } catch (e) {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          copyBtn.classList.add('copied');
+          copyBtn.innerHTML = "<span class='btn-text'>Copied</span><span aria-hidden='true'>✔</span>";
+          showToast('Coupon copied: ' + code);
+
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.innerHTML = "<span class='btn-text'>Copy Code</span><span class='btn-icon emoji-bounce' aria-hidden='true'>📋</span>";
+          }, 2000);
+        } else {
+          showToast('Could not copy automatically. Please copy manually.');
+        }
+      }
+
+      function createParticles() {
+        particles = [];
+        const colors = ['#ffd76a', '#53b3ff', '#34d399', '#f472b6', '#ffffff'];
+
+        for (let i = 0; i < 140; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 7 + 3,
+            speedY: Math.random() * 3 + 1.5,
+            speedX: (Math.random() - 0.5) * 1.5,
+            rotate: Math.random() * Math.PI * 2,
+            rotateSpeed: (Math.random() - 0.5) * 0.08,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function drawParticles() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const p of particles) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotate);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.4);
+          ctx.restore();
+
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rotate += p.rotateSpeed;
+
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+        }
+
+        rafId = requestAnimationFrame(drawParticles);
+      }
+
+      function closePopup() {
+        msg.classList.remove('show');
+        msg.setAttribute('aria-hidden', 'true');
+        canvas.style.display = 'none';
+
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+
+      copyBtn.addEventListener('click', copyCode);
+
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        if (rafId) cancelAnimationFrame(rafId);
+
+        createParticles();
+        canvas.style.display = 'block';
+        drawParticles();
+
+        msg.classList.add('show');
+        msg.setAttribute('aria-hidden', 'false');
+      });
+
+      continueBtn.addEventListener('click', () => {
+        window.open(btn.href, '_blank', 'noopener');
+        closePopup();
+      });
+
+      cancelBtn.addEventListener('click', closePopup);
+
+      window.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closePopup();
+      });
+
+      setCanvasSize();
+      window.addEventListener('resize', setCanvasSize);
+      initCouponFromButtonUrl();
+    })();
+  </script>
+</body>
+</html>
